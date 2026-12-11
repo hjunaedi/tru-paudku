@@ -1,0 +1,13 @@
+{
+  "name": "Tru PaudKu",
+  "slug": "tru-paudku",
+  "version": "1.0.0",
+  "organization": "Tru Dev",
+  "developerId": "trudev",
+  "domain": "https://pointru.com",
+  "prefixes": {
+    "css": ".tru-",
+    "function": "tru_",
+    "constant": "TRU_"
+  }
+}
