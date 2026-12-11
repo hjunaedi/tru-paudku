@@ -26,7 +26,8 @@ export function tru_logout(): void {
 export function tru_renderAuthView(
   container: HTMLElement,
   onSuccess: () => void,
-  onToast: (msg: string, type?: 'success' | 'error') => void
+  onToast: (msg: string, type?: 'success' | 'error') => void,
+  onGoPublic?: () => void
 ): void {
   container.innerHTML = `
     <div class="tru-auth-wrap">
@@ -50,9 +51,14 @@ export function tru_renderAuthView(
         <p class="tru-muted tru-auth-card__hint">
           Keamanan aktif: Sesi otomatis berakhir saat tab ditutup. PIN default demo: <strong>${TRU_DEFAULT_PIN}</strong>.
         </p>
+        ${onGoPublic ? `<button type="button" id="tru-auth-public-btn" class="tru-btn tru-btn--secondary tru-btn--full" style="margin-top:0.75rem;">Buka Halaman Publik (Wali Siswa)</button>` : ''}
       </section>
     </div>
   `;
+
+  container.querySelector('#tru-auth-public-btn')?.addEventListener('click', () => {
+    onGoPublic?.();
+  });
 
   const form = container.querySelector<HTMLFormElement>('#tru-login-form');
   form?.addEventListener('submit', (e) => {

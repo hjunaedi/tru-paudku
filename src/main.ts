@@ -5,6 +5,7 @@ import { tru_escapeHtml, tru_loadAttendance, tru_loadSettings, tru_loadStudents 
 import type { TruTabKey } from './core/tru-types';
 import { tru_renderAttendanceView } from './features/attendance/tru-attendance-view';
 import { tru_getAuthSession, tru_isAuthenticated, tru_logout, tru_renderAuthView } from './features/auth/tru-auth-view';
+import { tru_renderPublicView } from './features/public/tru-public-view';
 import { tru_renderSettingsView } from './features/settings/tru-settings-view';
 import { tru_renderStudentsView } from './features/students/tru-students-view';
 
@@ -51,10 +52,30 @@ function tru_renderDashboard(container: HTMLElement): void {
   });
 }
 
+function tru_isPublicMode(): boolean {
+  const params = new URLSearchParams(window.location.search);
+  return params.get('mode') === 'public' || window.location.hash === '#publik';
+}
+
 function tru_renderApp(): void {
   if (!appRoot) return;
+  if (tru_isPublicMode()) {
+    tru_renderPublicView(appRoot, () => {
+      window.history.replaceState({}, '', window.location.pathname);
+      tru_renderApp();
+    });
+    return;
+  }
   if (!tru_isAuthenticated()) {
-    tru_renderAuthView(appRoot, () => tru_renderApp(), tru_showToast);
+    tru_renderAuthView(
+      appRoot,
+      () => tru_renderApp(),
+      tru_showToast,
+      () => {
+        window.history.replaceState({}, '', `${window.location.pathname}?mode=public`);
+        tru_renderApp();
+      }
+    );
     return;
   }
 
