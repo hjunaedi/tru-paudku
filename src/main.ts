@@ -4,6 +4,7 @@ import { tru_isValidAppsScriptUrl } from './core/tru-sheets-client';
 import { tru_escapeHtml, tru_loadAttendance, tru_loadSettings, tru_loadStudents } from './core/tru-store';
 import type { TruTabKey } from './core/tru-types';
 import { tru_renderAttendanceView } from './features/attendance/tru-attendance-view';
+import { tru_getAuthSession, tru_isAuthenticated, tru_logout, tru_renderAuthView } from './features/auth/tru-auth-view';
 import { tru_renderSettingsView } from './features/settings/tru-settings-view';
 import { tru_renderStudentsView } from './features/students/tru-students-view';
 
@@ -52,6 +53,12 @@ function tru_renderDashboard(container: HTMLElement): void {
 
 function tru_renderApp(): void {
   if (!appRoot) return;
+  if (!tru_isAuthenticated()) {
+    tru_renderAuthView(appRoot, () => tru_renderApp(), tru_showToast);
+    return;
+  }
+
+  const session = tru_getAuthSession();
   const settings = tru_loadSettings();
   const connected = tru_isValidAppsScriptUrl(settings.appsScriptUrl);
 
@@ -75,9 +82,12 @@ function tru_renderApp(): void {
         <h1 class="tru-brand">${TRU_APP_NAME} v${TRU_APP_VERSION}</h1>
         <p class="tru-subtitle">${tru_escapeHtml(settings.schoolName)} — TA ${tru_escapeHtml(settings.academicYear)}</p>
       </div>
-      <span class="tru-badge ${connected ? 'tru-badge--ok' : 'tru-badge--info'}">
-        ${connected ? 'Terhubung Google Sheets' : 'Mode Lokal (Offline)'}
-      </span>
+      <div class="tru-header__actions">
+        <span class="tru-badge ${connected ? 'tru-badge--ok' : 'tru-badge--info'}">
+          ${connected ? 'Terhubung Google Sheets' : 'Mode Lokal (Offline)'}
+        </span>
+        <button type="button" id="tru-logout-btn" class="tru-btn tru-btn--secondary" title="Keluar (${tru_escapeHtml(session?.operatorName ?? 'Operator')})">Keluar</button>
+      </div>
     </header>
     <nav class="tru-nav">${navHtml}</nav>
     <main id="tru-main-view"></main>
@@ -88,6 +98,12 @@ function tru_renderApp(): void {
       activeTab = (btn.dataset.tab as TruTabKey) ?? 'dashboard';
       tru_renderApp();
     });
+  });
+
+  appRoot.querySelector('#tru-logout-btn')?.addEventListener('click', () => {
+    tru_logout();
+    tru_showToast('Sesi berakhir. Silakan login kembali.', 'success');
+    tru_renderApp();
   });
 
   const mainView = appRoot.querySelector<HTMLElement>('#tru-main-view');

@@ -7,7 +7,10 @@ export const TRU_STORAGE_KEYS = {
   STUDENTS: 'tru_paudku_students_v1',
   ATTENDANCE: 'tru_paudku_attendance_v1',
   SETTINGS: 'tru_paudku_settings_v1',
+  AUTH_SESSION: 'tru_paudku_auth_session_v1',
 } as const;
+
+export const TRU_DEFAULT_PIN: string = '123456';
 
 export const TRU_DEFAULT_CLASSES: readonly string[] = [
   'Kelompok Bermain (KB)',

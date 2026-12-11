@@ -100,3 +100,31 @@ body {
 .tru-toast--success { background: var(--tru-ok); }
 .tru-toast--error { background: var(--tru-danger); }
 .tru-steps { padding-left: 18px; display: flex; flex-direction: column; gap: 8px; }
+
+.tru-auth-wrap {
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+.tru-auth-card {
+  width: 100%;
+  max-width: 420px;
+}
+.tru-auth-card__head {
+  margin-bottom: 1.25rem;
+}
+.tru-auth-card__hint {
+  margin-top: 1rem;
+  font-size: 0.82rem;
+}
+.tru-btn--full {
+  width: 100%;
+}
+.tru-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
